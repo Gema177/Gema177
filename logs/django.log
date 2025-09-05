@@ -450,3 +450,353 @@ INFO 2025-09-04 01:38:50,478 autoreload 34036 135621249389760 /home/gemq/virtual
 INFO 2025-09-04 01:38:51,806 autoreload 34160 138898945557696 Watching for file changes with StatReloader
 INFO 2025-09-04 01:39:10,045 autoreload 34689 128570020181184 Watching for file changes with StatReloader
 INFO 2025-09-04 09:25:07,263 autoreload 5257 138497297360064 Watching for file changes with StatReloader
+INFO 2025-09-05 16:25:23,879 autoreload 23277 128831500838080 Watching for file changes with StatReloader
+INFO 2025-09-05 16:27:37,202 autoreload 24202 125216576296128 Watching for file changes with StatReloader
+INFO 2025-09-05 16:28:13,948 autoreload 24202 125216576296128 /home/gemq/virtual/workspace/core/ai_enhanced.py changed, reloading.
+INFO 2025-09-05 16:28:15,604 autoreload 24339 139061276107968 Watching for file changes with StatReloader
+INFO 2025-09-05 16:29:59,843 autoreload 24339 139061276107968 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-05 16:30:01,634 autoreload 24630 134937834755264 Watching for file changes with StatReloader
+INFO 2025-09-05 16:30:16,540 autoreload 25063 125733683287232 Watching for file changes with StatReloader
+INFO 2025-09-05 16:30:27,737 basehttp 25063 125733489866304 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 16:30:36,324 basehttp 25063 125733489866304 "GET /ai/dashboard/ HTTP/1.1" 302 0
+INFO 2025-09-05 16:30:43,374 basehttp 25063 125733489866304 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 16:31:11,765 autoreload 25063 125733683287232 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-05 16:31:13,392 autoreload 25424 133719817962688 Watching for file changes with StatReloader
+ERROR 2025-09-05 16:31:37,973 log 25424 133719629231680 Invalid HTTP_HOST header: '0.0.0.0:8000'. You may need to add '0.0.0.0' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/utils/deprecation.py", line 119, in __call__
+    response = self.process_request(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/middleware/common.py", line 48, in process_request
+    host = request.get_host()
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/http/request.py", line 202, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0.0.0.0:8000'. You may need to add '0.0.0.0' to ALLOWED_HOSTS.
+WARNING 2025-09-05 16:31:37,975 basehttp 25424 133719629231680 "GET / HTTP/1.1" 400 81484
+INFO 2025-09-05 16:32:47,261 autoreload 25424 133719817962688 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-05 16:32:48,974 autoreload 25777 137805550212288 Watching for file changes with StatReloader
+INFO 2025-09-05 16:32:53,036 basehttp 25777 137805359478336 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 16:32:57,855 basehttp 25777 137805359478336 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 16:33:02,761 basehttp 25777 137805359478336 "GET /ai/dashboard/ HTTP/1.1" 302 0
+INFO 2025-09-05 16:33:21,328 basehttp 25777 137805359478336 "GET / HTTP/1.1" 200 20490
+INFO 2025-09-05 16:33:29,793 basehttp 25777 137805359478336 "GET /register/ HTTP/1.1" 200 17969
+INFO 2025-09-05 16:33:33,903 basehttp 25777 137805359478336 "GET /accounts/login/ HTTP/1.1" 200 16729
+INFO 2025-09-05 16:33:41,029 basehttp 25777 137805359478336 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-09-05 16:33:41,098 basehttp 25777 137805359478336 "GET /accounts/profile/ HTTP/1.1" 200 12021
+INFO 2025-09-05 16:33:47,847 basehttp 25777 137805359478336 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 16:34:17,633 basehttp 25777 137805359478336 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 16:34:17,680 basehttp 25777 137805359478336 "GET /course/a9fe3d00-55b9-40ef-b047-7b549994183f/ HTTP/1.1" 200 20935
+INFO 2025-09-05 16:34:25,351 basehttp 25777 137805359478336 "GET /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 200 13104
+ERROR 2025-09-05 16:34:57,880 log 25777 137805359478336 Internal Server Error: /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/redis/connection.py", line 1526, in get_connection
+    connection = self._available_connections.pop()
+IndexError: pop from empty list
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/gemq/virtual/workspace/core/views_ai.py", line 29, in ai_summary_view
+    cached_result = cache.get(cache_key)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/cache/backends/redis.py", line 188, in get
+    return self._cache.get(key, default)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/cache/backends/redis.py", line 100, in get
+    value = client.get(key)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/redis/commands/core.py", line 1829, in get
+    return self.execute_command("GET", name, keys=[name])
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/redis/client.py", line 621, in execute_command
+    return self._execute_command(*args, **options)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/redis/client.py", line 627, in _execute_command
+    conn = self.connection or pool.get_connection()
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/redis/connection.py", line 1528, in get_connection
+    connection = self.make_connection()
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/redis/connection.py", line 1574, in make_connection
+    return self.connection_class(**self.connection_kwargs)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/redis/connection.py", line 753, in __init__
+    super().__init__(**kwargs)
+TypeError: AbstractConnection.__init__() got an unexpected keyword argument 'CLIENT_CLASS'
+ERROR 2025-09-05 16:34:57,883 basehttp 25777 137805359478336 "POST /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 500 131198
+INFO 2025-09-05 16:35:19,048 autoreload 25777 137805550212288 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-05 16:35:20,769 autoreload 26413 125878087357632 Watching for file changes with StatReloader
+INFO 2025-09-05 16:36:54,447 autoreload 26413 125878087357632 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-05 16:36:56,029 autoreload 26668 139419555538112 Watching for file changes with StatReloader
+INFO 2025-09-05 16:38:06,280 autoreload 26668 139419555538112 /home/gemq/virtual/workspace/core/ai_enhanced.py changed, reloading.
+INFO 2025-09-05 16:38:08,220 autoreload 26840 123216987260096 Watching for file changes with StatReloader
+INFO 2025-09-05 16:43:31,174 basehttp 26840 123216865523264 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 16:43:48,967 basehttp 26840 123216865523264 "GET /course/a9fe3d00-55b9-40ef-b047-7b549994183f/ HTTP/1.1" 200 20935
+INFO 2025-09-05 16:43:49,024 basehttp 26840 123216865523264 "GET /static/css/output.css HTTP/1.1" 304 0
+INFO 2025-09-05 16:43:53,979 basehttp 26840 123216865523264 "GET /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 200 14069
+ERROR 2025-09-05 16:44:15,648 log 26840 123216865523264 Internal Server Error: /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/gemq/virtual/workspace/core/views_ai.py", line 35, in ai_summary_view
+    result = get_ai_summary(course.content, level, model)
+AttributeError: 'Course' object has no attribute 'content'
+ERROR 2025-09-05 16:44:15,653 basehttp 26840 123216865523264 "POST /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 500 85312
+ERROR 2025-09-05 16:44:32,469 log 26840 123216865523264 Internal Server Error: /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/gemq/virtual/workspace/core/views_ai.py", line 35, in ai_summary_view
+    result = get_ai_summary(course.content, level, model)
+AttributeError: 'Course' object has no attribute 'content'
+ERROR 2025-09-05 16:44:32,475 basehttp 26840 123216865523264 "POST /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 500 85314
+INFO 2025-09-05 16:44:41,111 autoreload 26840 123216987260096 /home/gemq/virtual/workspace/core/ai_enhanced.py changed, reloading.
+INFO 2025-09-05 16:44:42,875 autoreload 27962 135595900916928 Watching for file changes with StatReloader
+INFO 2025-09-05 16:45:14,659 autoreload 27962 135595900916928 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 16:45:16,524 autoreload 28012 138388371379392 Watching for file changes with StatReloader
+INFO 2025-09-05 16:45:25,362 autoreload 28012 138388371379392 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 16:45:27,185 autoreload 28170 134745508025536 Watching for file changes with StatReloader
+INFO 2025-09-05 16:45:32,675 autoreload 28170 134745508025536 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 16:45:34,506 autoreload 28217 137749980492992 Watching for file changes with StatReloader
+INFO 2025-09-05 16:45:39,820 autoreload 28217 137749980492992 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 16:45:41,508 autoreload 28239 137930678719680 Watching for file changes with StatReloader
+INFO 2025-09-05 16:45:45,978 autoreload 28239 137930678719680 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 16:45:47,833 autoreload 28264 128154196247744 Watching for file changes with StatReloader
+INFO 2025-09-05 16:45:52,249 autoreload 28264 128154196247744 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 16:45:54,056 autoreload 28307 132603712410816 Watching for file changes with StatReloader
+INFO 2025-09-05 16:46:09,494 basehttp 28307 132603590997568 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 16:46:26,414 autoreload 28307 132603712410816 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 16:46:28,057 autoreload 28523 124110663312576 Watching for file changes with StatReloader
+INFO 2025-09-05 16:47:47,836 basehttp 28523 124110541682240 "POST /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 200 14776
+INFO 2025-09-05 16:48:02,486 basehttp 28523 124110541682240 "POST /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 200 14776
+INFO 2025-09-05 16:48:30,849 basehttp 28523 124110541682240 "POST /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 200 14776
+INFO 2025-09-05 16:48:47,153 basehttp 28523 124110541682240 "POST /ai/course/a9fe3d00-55b9-40ef-b047-7b549994183f/summary/ HTTP/1.1" 200 14776
+WARNING 2025-09-05 16:49:10,508 log 28523 124110541682240 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-09-05 16:49:10,509 basehttp 28523 124110541682240 "GET /accounts/logout/ HTTP/1.1" 405 0
+WARNING 2025-09-05 16:49:14,694 log 28523 124110541682240 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-09-05 16:49:14,698 basehttp 28523 124110541682240 "GET /accounts/logout/ HTTP/1.1" 405 0
+INFO 2025-09-05 16:49:35,756 autoreload 29115 135531878970560 Watching for file changes with StatReloader
+INFO 2025-09-05 16:49:43,040 basehttp 29115 135531690194496 "GET / HTTP/1.1" 200 20490
+INFO 2025-09-05 16:49:46,769 basehttp 29115 135531690194496 "GET / HTTP/1.1" 200 20490
+INFO 2025-09-05 16:49:57,428 basehttp 29115 135531690194496 "GET /accounts/login/ HTTP/1.1" 200 16729
+INFO 2025-09-05 16:50:05,132 basehttp 29115 135531690194496 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-09-05 16:50:05,164 basehttp 29115 135531690194496 "GET /accounts/profile/ HTTP/1.1" 200 12022
+INFO 2025-09-05 16:50:10,423 basehttp 29115 135531690194496 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 16:50:31,537 basehttp 29115 135531690194496 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 16:50:31,593 basehttp 29115 135531690194496 "GET /course/7e6b87eb-9d10-4e25-8e32-dd8067974754/ HTTP/1.1" 200 20486
+INFO 2025-09-05 16:50:39,132 basehttp 29115 135531690194496 "GET /ai/course/7e6b87eb-9d10-4e25-8e32-dd8067974754/summary/ HTTP/1.1" 200 14833
+INFO 2025-09-05 16:50:50,529 basehttp 29115 135531690194496 "POST /ai/course/7e6b87eb-9d10-4e25-8e32-dd8067974754/summary/ HTTP/1.1" 200 14833
+INFO 2025-09-05 16:51:03,676 basehttp 29115 135531690194496 "GET /ai/course/7e6b87eb-9d10-4e25-8e32-dd8067974754/summary/ HTTP/1.1" 200 14833
+INFO 2025-09-05 16:51:05,182 basehttp 29115 135531690194496 "GET /course/7e6b87eb-9d10-4e25-8e32-dd8067974754/ HTTP/1.1" 200 20486
+INFO 2025-09-05 16:51:06,683 basehttp 29115 135531690194496 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 16:51:09,537 basehttp 29115 135531690194496 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 16:51:09,586 basehttp 29115 135531690194496 "GET /course/0e5d107f-c3a9-475a-95e0-56050973af49/ HTTP/1.1" 200 20486
+INFO 2025-09-05 16:51:18,768 basehttp 29115 135531690194496 "GET /ai/course/0e5d107f-c3a9-475a-95e0-56050973af49/summary/ HTTP/1.1" 200 14833
+INFO 2025-09-05 16:53:36,142 basehttp 29115 135531679704640 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 16:54:12,451 basehttp 29115 135531690194496 "GET /ai/course/0e5d107f-c3a9-475a-95e0-56050973af49/summary/ HTTP/1.1" 200 19682
+INFO 2025-09-05 16:54:21,090 basehttp 29115 135531690194496 "POST /ai/course/0e5d107f-c3a9-475a-95e0-56050973af49/summary/ HTTP/1.1" 200 19682
+INFO 2025-09-05 16:54:31,514 basehttp 29115 135531690194496 "GET /ai/course/0e5d107f-c3a9-475a-95e0-56050973af49/summary/ HTTP/1.1" 200 19682
+INFO 2025-09-05 16:54:39,064 basehttp 29115 135531690194496 "GET /course/0e5d107f-c3a9-475a-95e0-56050973af49/ HTTP/1.1" 200 20486
+INFO 2025-09-05 16:54:44,477 basehttp 29115 135531690194496 "GET /ai/course/0e5d107f-c3a9-475a-95e0-56050973af49/chat/ HTTP/1.1" 200 18279
+INFO 2025-09-05 16:54:57,525 basehttp 29115 135531690194496 "POST /ai/course/0e5d107f-c3a9-475a-95e0-56050973af49/chat/ HTTP/1.1" 200 225
+ERROR 2025-09-05 16:55:17,943 log 29115 135531690194496 Internal Server Error: /ai/course/0e5d107f-c3a9-475a-95e0-56050973af49/study-plan/
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/gemq/virtual/workspace/core/views_ai.py", line 183, in ai_study_plan_view
+    return render(request, 'ai_study_plan_form.html', {
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: ai_study_plan_form.html
+ERROR 2025-09-05 16:55:17,946 basehttp 29115 135531690194496 "GET /ai/course/0e5d107f-c3a9-475a-95e0-56050973af49/study-plan/ HTTP/1.1" 500 101548
+INFO 2025-09-05 17:01:46,695 autoreload 29115 135531878970560 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 17:01:48,916 autoreload 31215 134049736373440 Watching for file changes with StatReloader
+INFO 2025-09-05 17:02:20,950 autoreload 31215 134049736373440 /home/gemq/virtual/workspace/core/ai_enhanced.py changed, reloading.
+INFO 2025-09-05 17:02:23,151 autoreload 31397 123736185971904 Watching for file changes with StatReloader
+INFO 2025-09-05 17:05:00,225 autoreload 31397 123736185971904 /home/gemq/virtual/workspace/core/ai_enhanced.py changed, reloading.
+INFO 2025-09-05 17:05:02,527 autoreload 31673 136423922508992 Watching for file changes with StatReloader
+INFO 2025-09-05 17:05:13,028 autoreload 31673 136423922508992 /home/gemq/virtual/workspace/core/views_ai.py changed, reloading.
+INFO 2025-09-05 17:05:15,243 autoreload 31725 131399981925568 Watching for file changes with StatReloader
+INFO 2025-09-05 17:05:20,395 basehttp 31725 131399793243712 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 17:05:31,274 basehttp 31725 131399793243712 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 17:05:32,150 basehttp 31725 131399793243712 "GET /accounts/profile/ HTTP/1.1" 200 12022
+WARNING 2025-09-05 17:05:34,038 log 31725 131399793243712 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-09-05 17:05:34,040 basehttp 31725 131399793243712 "GET /accounts/logout/ HTTP/1.1" 405 0
+WARNING 2025-09-05 17:05:37,233 log 31725 131399793243712 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-09-05 17:05:37,235 basehttp 31725 131399793243712 "GET /accounts/logout/ HTTP/1.1" 405 0
+WARNING 2025-09-05 17:05:38,381 log 31725 131399793243712 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-09-05 17:05:38,382 basehttp 31725 131399793243712 "GET /accounts/logout/ HTTP/1.1" 405 0
+INFO 2025-09-05 17:05:45,800 basehttp 31725 131399793243712 "GET / HTTP/1.1" 200 20490
+INFO 2025-09-05 17:05:54,709 basehttp 31725 131399793243712 "GET /accounts/login/ HTTP/1.1" 200 16729
+INFO 2025-09-05 17:06:00,122 basehttp 31725 131399793243712 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:06:00,181 basehttp 31725 131399793243712 "GET /accounts/profile/ HTTP/1.1" 200 12022
+INFO 2025-09-05 17:06:04,940 basehttp 31725 131399793243712 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 17:06:37,806 basehttp 31725 131399793243712 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:06:37,867 basehttp 31725 131399793243712 "GET /course/0fcd801f-b6ab-4a4c-9ba5-372ec6085cea/ HTTP/1.1" 200 20486
+INFO 2025-09-05 17:06:48,084 basehttp 31725 131399793243712 "GET /ai/course/0fcd801f-b6ab-4a4c-9ba5-372ec6085cea/summary/ HTTP/1.1" 200 30531
+INFO 2025-09-05 17:06:59,076 basehttp 31725 131399793243712 "POST /ai/course/0fcd801f-b6ab-4a4c-9ba5-372ec6085cea/summary/ HTTP/1.1" 200 1113
+INFO 2025-09-05 17:07:25,643 basehttp 31725 131399793243712 "POST /ai/course/0fcd801f-b6ab-4a4c-9ba5-372ec6085cea/summary/ HTTP/1.1" 200 939
+INFO 2025-09-05 17:07:51,840 autoreload 31725 131399981925568 /home/gemq/virtual/workspace/core/ai_enhanced.py changed, reloading.
+INFO 2025-09-05 17:07:53,278 autoreload 32572 132718342792384 Watching for file changes with StatReloader
+INFO 2025-09-05 17:27:53,840 basehttp 32572 132718154217024 "GET /quiz/21b3df2a-b6a2-4245-89ac-a0dce7532af3/ HTTP/1.1" 200 30065
+INFO 2025-09-05 17:28:00,095 basehttp 32572 132718154217024 "GET /quiz/attempt/56fa500b-3a53-4bc7-b9b4-b7b646614c24/results/ HTTP/1.1" 200 11781
+INFO 2025-09-05 17:28:00,318 basehttp 32572 132718154217024 "GET /quiz/21b3df2a-b6a2-4245-89ac-a0dce7532af3/take/ HTTP/1.1" 200 36021
+INFO 2025-09-05 17:28:01,478 basehttp 32572 132718154217024 "GET /quiz/attempt/804f0661-2640-4420-acec-45cfd838ea34/results/ HTTP/1.1" 200 11780
+INFO 2025-09-05 17:28:06,223 basehttp 32572 132718154217024 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 17:28:36,219 basehttp 32572 132718154217024 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:28:36,263 basehttp 32572 132718154217024 "GET /course/b0e12475-33f4-4c91-9808-77ce8390f04e/ HTTP/1.1" 200 20486
+INFO 2025-09-05 17:29:07,344 basehttp 32572 132718154217024 "GET /ai/course/b0e12475-33f4-4c91-9808-77ce8390f04e/summary/ HTTP/1.1" 200 30531
+INFO 2025-09-05 17:29:20,800 basehttp 32572 132718154217024 "POST /ai/course/b0e12475-33f4-4c91-9808-77ce8390f04e/summary/ HTTP/1.1" 200 939
+WARNING 2025-09-05 17:29:35,278 log 32572 132718154217024 Method Not Allowed (GET): /accounts/logout/
+WARNING 2025-09-05 17:29:35,280 basehttp 32572 132718154217024 "GET /accounts/logout/ HTTP/1.1" 405 0
+INFO 2025-09-05 17:29:48,857 autoreload 35931 125062397895872 Watching for file changes with StatReloader
+WARNING 2025-09-05 17:29:55,769 base 35931 125062276445760 Session data corrupted
+INFO 2025-09-05 17:29:55,772 basehttp 35931 125062276445760 "GET / HTTP/1.1" 200 20226
+WARNING 2025-09-05 17:30:04,513 base 35931 125062276445760 Session data corrupted
+INFO 2025-09-05 17:30:04,520 basehttp 35931 125062276445760 "GET /accounts/login/ HTTP/1.1" 200 16465
+WARNING 2025-09-05 17:30:11,173 base 35931 125062276445760 Session data corrupted
+INFO 2025-09-05 17:30:11,514 basehttp 35931 125062276445760 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:30:11,580 basehttp 35931 125062276445760 "GET /accounts/profile/ HTTP/1.1" 200 12022
+INFO 2025-09-05 17:30:15,505 basehttp 35931 125062276445760 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 17:30:31,725 basehttp 35931 125062276445760 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:30:31,757 basehttp 35931 125062276445760 "GET /course/bd7202a5-257a-46b7-902d-094d238fcb43/ HTTP/1.1" 200 20477
+INFO 2025-09-05 17:30:38,142 basehttp 35931 125062276445760 "GET /ai/course/bd7202a5-257a-46b7-902d-094d238fcb43/summary/ HTTP/1.1" 200 30531
+INFO 2025-09-05 17:30:51,372 _client 35931 125062276445760 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+INFO 2025-09-05 17:30:51,375 basehttp 35931 125062276445760 "POST /ai/course/bd7202a5-257a-46b7-902d-094d238fcb43/summary/ HTTP/1.1" 200 1084
+INFO 2025-09-05 17:49:03,437 autoreload 39544 128470554219712 Watching for file changes with StatReloader
+WARNING 2025-09-05 17:49:08,842 base 39544 128470365500992 Session data corrupted
+INFO 2025-09-05 17:49:08,849 basehttp 39544 128470365500992 "GET / HTTP/1.1" 200 20226
+WARNING 2025-09-05 17:49:16,987 base 39544 128470365500992 Session data corrupted
+INFO 2025-09-05 17:49:16,991 basehttp 39544 128470365500992 "GET /accounts/login/ HTTP/1.1" 200 16465
+WARNING 2025-09-05 17:49:25,503 base 39544 128470365500992 Session data corrupted
+INFO 2025-09-05 17:49:25,851 basehttp 39544 128470365500992 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:49:25,869 basehttp 39544 128470365500992 "GET /accounts/profile/ HTTP/1.1" 200 12022
+INFO 2025-09-05 17:49:29,885 basehttp 39544 128470365500992 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 17:49:47,241 basehttp 39544 128470365500992 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:49:47,274 basehttp 39544 128470365500992 "GET /course/e6814390-2ae4-43b9-bad1-c3dabf231918/ HTTP/1.1" 200 20487
+INFO 2025-09-05 17:49:51,925 basehttp 39544 128470365500992 "GET /ai/course/e6814390-2ae4-43b9-bad1-c3dabf231918/summary/ HTTP/1.1" 200 30532
+INFO 2025-09-05 17:50:04,832 _client 39544 128470365500992 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 17:50:04,833 _base_client 39544 128470365500992 Retrying request to /chat/completions in 0.476960 seconds
+INFO 2025-09-05 17:50:06,673 _client 39544 128470365500992 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 17:50:06,674 _base_client 39544 128470365500992 Retrying request to /chat/completions in 0.950829 seconds
+INFO 2025-09-05 17:50:08,829 _client 39544 128470365500992 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 17:50:08,838 basehttp 39544 128470365500992 "POST /ai/course/e6814390-2ae4-43b9-bad1-c3dabf231918/summary/ HTTP/1.1" 200 1147
+INFO 2025-09-05 17:56:46,787 basehttp 39544 128470349084224 "POST /ai/course/e6814390-2ae4-43b9-bad1-c3dabf231918/summary/ HTTP/1.1" 200 1113
+INFO 2025-09-05 17:57:03,637 basehttp 39544 128470349084224 "GET /course/e6814390-2ae4-43b9-bad1-c3dabf231918/ HTTP/1.1" 200 20487
+INFO 2025-09-05 17:57:06,668 basehttp 39544 128470349084224 "GET /course/e6814390-2ae4-43b9-bad1-c3dabf231918/quiz/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:57:06,695 basehttp 39544 128470349084224 "GET /quiz/deb836eb-08dc-4420-8e88-5346e317cb08/ HTTP/1.1" 200 29939
+INFO 2025-09-05 17:57:09,473 basehttp 39544 128470349084224 "GET /quiz/deb836eb-08dc-4420-8e88-5346e317cb08/take/ HTTP/1.1" 200 35882
+INFO 2025-09-05 17:57:28,412 basehttp 39544 128470349084224 "POST /quiz/deb836eb-08dc-4420-8e88-5346e317cb08/take/ HTTP/1.1" 302 0
+INFO 2025-09-05 17:57:28,484 basehttp 39544 128470349084224 "GET /quiz/attempt/890a7f31-c4bb-4601-bd9c-19d07e95876e/results/ HTTP/1.1" 200 11781
+INFO 2025-09-05 18:00:50,680 autoreload 39544 128470554219712 /home/gemq/virtual/workspace/core/utils.py changed, reloading.
+INFO 2025-09-05 18:00:52,836 autoreload 41545 126226058941632 Watching for file changes with StatReloader
+INFO 2025-09-05 18:01:09,517 autoreload 41545 126226058941632 /home/gemq/virtual/workspace/core/views.py changed, reloading.
+INFO 2025-09-05 18:01:11,553 autoreload 41615 138032079197376 Watching for file changes with StatReloader
+INFO 2025-09-05 18:02:59,482 autoreload 41615 138032079197376 /home/gemq/virtual/workspace/core/views.py changed, reloading.
+INFO 2025-09-05 18:03:01,519 autoreload 42013 135913324475584 Watching for file changes with StatReloader
+INFO 2025-09-05 18:03:21,188 autoreload 42013 135913324475584 /home/gemq/virtual/workspace/core/views.py changed, reloading.
+INFO 2025-09-05 18:03:23,379 autoreload 42194 138868271367360 Watching for file changes with StatReloader
+INFO 2025-09-05 18:04:22,967 autoreload 42194 138868271367360 /home/gemq/virtual/workspace/core/views.py changed, reloading.
+INFO 2025-09-05 18:04:24,979 autoreload 42415 132862493476032 Watching for file changes with StatReloader
+INFO 2025-09-05 18:05:13,650 autoreload 42877 139342226097344 Watching for file changes with StatReloader
+INFO 2025-09-05 18:05:23,486 autoreload 42415 132862493476032 /home/gemq/virtual/workspace/core/utils.py changed, reloading.
+INFO 2025-09-05 18:05:25,064 autoreload 43069 140178187650240 Watching for file changes with StatReloader
+INFO 2025-09-05 18:05:32,506 autoreload 43150 125606151288000 Watching for file changes with StatReloader
+INFO 2025-09-05 18:13:24,502 autoreload 45181 125648463545536 Watching for file changes with StatReloader
+INFO 2025-09-05 18:16:43,435 autoreload 46867 138892768285888 Watching for file changes with StatReloader
+INFO 2025-09-05 18:16:48,388 basehttp 46867 138892579698240 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 18:16:48,568 basehttp 46867 138892579698240 "GET /static/css/output.css HTTP/1.1" 200 59039
+WARNING 2025-09-05 18:16:48,892 log 46867 138892579698240 Not Found: /favicon.ico
+WARNING 2025-09-05 18:16:48,893 basehttp 46867 138892579698240 "GET /favicon.ico HTTP/1.1" 404 10072
+INFO 2025-09-05 18:16:55,186 basehttp 46867 138892579698240 "GET /accounts/login/ HTTP/1.1" 200 16465
+INFO 2025-09-05 18:17:12,026 basehttp 46867 138892579698240 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-09-05 18:17:12,097 basehttp 46867 138892579698240 "GET /accounts/profile/ HTTP/1.1" 200 12022
+INFO 2025-09-05 18:17:16,177 basehttp 46867 138892579698240 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 18:17:29,788 basehttp 46867 138892579698240 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 18:17:29,844 basehttp 46867 138892579698240 "GET /course/2343b1fc-d18c-4ff2-a8af-2949a9b43a50/ HTTP/1.1" 200 20555
+INFO 2025-09-05 18:17:36,763 basehttp 46867 138892579698240 "GET /ai/course/2343b1fc-d18c-4ff2-a8af-2949a9b43a50/summary/ HTTP/1.1" 200 30536
+INFO 2025-09-05 18:17:49,036 _client 46867 138892579698240 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 18:17:49,037 _base_client 46867 138892579698240 Retrying request to /chat/completions in 0.469348 seconds
+INFO 2025-09-05 18:17:50,262 _client 46867 138892579698240 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 18:17:50,263 _base_client 46867 138892579698240 Retrying request to /chat/completions in 0.751689 seconds
+INFO 2025-09-05 18:17:52,722 _client 46867 138892579698240 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 18:17:52,729 basehttp 46867 138892579698240 "POST /ai/course/2343b1fc-d18c-4ff2-a8af-2949a9b43a50/summary/ HTTP/1.1" 200 1147
+INFO 2025-09-05 18:45:55,474 autoreload 50491 136439083664576 Watching for file changes with StatReloader
+WARNING 2025-09-05 18:45:59,735 base 50491 136438895081024 Session data corrupted
+INFO 2025-09-05 18:45:59,741 basehttp 50491 136438895081024 "GET / HTTP/1.1" 200 20226
+WARNING 2025-09-05 18:46:05,624 base 50491 136438895081024 Session data corrupted
+INFO 2025-09-05 18:46:05,634 basehttp 50491 136438895081024 "GET /accounts/login/ HTTP/1.1" 200 16465
+WARNING 2025-09-05 18:46:10,261 base 50491 136438895081024 Session data corrupted
+INFO 2025-09-05 18:46:10,653 basehttp 50491 136438895081024 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-09-05 18:46:10,701 basehttp 50491 136438895081024 "GET /accounts/profile/ HTTP/1.1" 200 12022
+INFO 2025-09-05 18:46:15,606 basehttp 50491 136438895081024 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 18:46:31,892 basehttp 50491 136438895081024 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 18:46:31,969 basehttp 50491 136438895081024 "GET /course/4599c565-0b58-4332-8844-aed01ec0b006/ HTTP/1.1" 200 20551
+INFO 2025-09-05 18:46:40,535 basehttp 50491 136438895081024 "GET /ai/course/4599c565-0b58-4332-8844-aed01ec0b006/summary/ HTTP/1.1" 200 30532
+INFO 2025-09-05 18:46:54,677 _client 50491 136438895081024 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 18:46:54,679 _base_client 50491 136438895081024 Retrying request to /chat/completions in 0.455216 seconds
+INFO 2025-09-05 18:46:56,225 _client 50491 136438895081024 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 18:46:56,226 _base_client 50491 136438895081024 Retrying request to /chat/completions in 0.968552 seconds
+INFO 2025-09-05 18:46:57,651 _client 50491 136438895081024 HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO 2025-09-05 18:46:57,656 basehttp 50491 136438895081024 "POST /ai/course/4599c565-0b58-4332-8844-aed01ec0b006/summary/ HTTP/1.1" 200 1147
+INFO 2025-09-05 19:01:49,940 autoreload 52388 137519800218816 Watching for file changes with StatReloader
+INFO 2025-09-05 19:01:56,784 basehttp 52388 137519610984000 "GET /course/4599c565-0b58-4332-8844-aed01ec0b006/quiz/ HTTP/1.1" 302 0
+INFO 2025-09-05 19:01:56,842 basehttp 52388 137519610984000 "GET /quiz/2062e490-758a-4d9d-84a3-a8e58baf1dd1/ HTTP/1.1" 200 38653
+INFO 2025-09-05 19:01:59,468 basehttp 52388 137519610984000 "GET /quiz/2062e490-758a-4d9d-84a3-a8e58baf1dd1/take/ HTTP/1.1" 200 55234
+ERROR 2025-09-05 19:02:40,412 log 52388 137519610984000 Internal Server Error: /quiz/2062e490-758a-4d9d-84a3-a8e58baf1dd1/take/
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/core/views.py", line 222, in take_quiz
+    attempt = QuizAttempt.objects.create(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 661, in create
+    obj = self.model(**kwargs)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/base.py", line 558, in __init__
+    _setattr(self, prop, value)
+AttributeError: can't set attribute 'duration_minutes'
+ERROR 2025-09-05 19:02:40,415 basehttp 52388 137519610984000 "POST /quiz/2062e490-758a-4d9d-84a3-a8e58baf1dd1/take/ HTTP/1.1" 500 100005
+INFO 2025-09-05 19:04:26,227 autoreload 52388 137519800218816 /home/gemq/virtual/workspace/core/views.py changed, reloading.
+INFO 2025-09-05 19:04:28,014 autoreload 52837 133714483778752 Watching for file changes with StatReloader
+INFO 2025-09-05 19:04:38,451 autoreload 52837 133714483778752 /home/gemq/virtual/workspace/core/views.py changed, reloading.
+INFO 2025-09-05 19:04:40,122 autoreload 52894 130110504465600 Watching for file changes with StatReloader
+INFO 2025-09-05 19:04:45,934 autoreload 53260 135347958408384 Watching for file changes with StatReloader
+INFO 2025-09-05 19:04:48,873 autoreload 52894 130110504465600 /home/gemq/virtual/workspace/core/views.py changed, reloading.
+INFO 2025-09-05 19:04:50,458 autoreload 53315 135862322693312 Watching for file changes with StatReloader
+INFO 2025-09-05 19:08:29,060 autoreload 54810 137493113578688 Watching for file changes with StatReloader
+WARNING 2025-09-05 19:08:36,278 base 54810 137492991833664 Session data corrupted
+INFO 2025-09-05 19:08:36,283 basehttp 54810 137492991833664 "GET / HTTP/1.1" 200 20226
+INFO 2025-09-05 19:08:36,382 basehttp 54810 137492991833664 "GET /static/css/output.css HTTP/1.1" 304 0
+WARNING 2025-09-05 19:08:41,944 base 54810 137492991833664 Session data corrupted
+INFO 2025-09-05 19:08:41,948 basehttp 54810 137492991833664 "GET /accounts/login/ HTTP/1.1" 200 16465
+WARNING 2025-09-05 19:08:46,336 base 54810 137492991833664 Session data corrupted
+INFO 2025-09-05 19:08:46,779 basehttp 54810 137492991833664 "POST /accounts/login/ HTTP/1.1" 302 0
+INFO 2025-09-05 19:08:46,830 basehttp 54810 137492991833664 "GET /accounts/profile/ HTTP/1.1" 200 12022
+INFO 2025-09-05 19:08:50,743 basehttp 54810 137492991833664 "GET /upload/ HTTP/1.1" 200 24017
+INFO 2025-09-05 19:09:04,757 basehttp 54810 137492991833664 "POST /upload/ HTTP/1.1" 302 0
+INFO 2025-09-05 19:09:04,856 basehttp 54810 137492991833664 "GET /course/65836d81-d594-45ac-9a4e-298b5fddbbf1/ HTTP/1.1" 200 20550
+INFO 2025-09-05 19:09:19,914 basehttp 54810 137492991833664 "GET /course/65836d81-d594-45ac-9a4e-298b5fddbbf1/quiz/ HTTP/1.1" 302 0
+INFO 2025-09-05 19:09:20,000 basehttp 54810 137492991833664 "GET /quiz/12919a01-6be2-46c1-b42e-bcfb93025664/ HTTP/1.1" 200 38656
+INFO 2025-09-05 19:09:22,374 basehttp 54810 137492991833664 "GET /quiz/12919a01-6be2-46c1-b42e-bcfb93025664/take/ HTTP/1.1" 200 55243
+INFO 2025-09-05 19:09:48,384 basehttp 54810 137492991833664 "POST /quiz/12919a01-6be2-46c1-b42e-bcfb93025664/take/ HTTP/1.1" 302 0
+INFO 2025-09-05 19:09:48,409 basehttp 54810 137492991833664 "GET /quiz/attempt/0776e1d2-4207-42d2-9ed2-268c9fc1f9e0/results/ HTTP/1.1" 200 11779

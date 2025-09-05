@@ -42,10 +42,10 @@
                 <!-- Score Display -->
                 <div class="text-center mb-8">
                     <div class="w-32 h-32 bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center text-white text-4xl font-bold mx-auto mb-4">
-                        {{ attempt.score_percentage }}%
+                        {{ percentage|floatformat:0 }}%
                     </div>
                     <h2 class="text-2xl font-bold text-white mb-2">Score Final</h2>
-                    <p class="text-gray-300">{{ attempt.score }} bonnes réponses sur {{ attempt.total_questions }} questions</p>
+                    <p class="text-gray-300">{{ correct_count }} bonnes réponses sur {{ total_questions }} questions</p>
                 </div>
 
                 <!-- Performance Stats -->
@@ -57,7 +57,7 @@
                             </svg>
                         </div>
                         <h3 class="text-lg font-semibold text-white mb-1">Réponses Correctes</h3>
-                        <p class="text-2xl font-bold text-emerald-400">{{ attempt.score }}</p>
+                        <p class="text-2xl font-bold text-emerald-400">{{ correct_count }}</p>
                     </div>
 
                     <div class="bg-red-500/10 border border-red-400/30 rounded-xl p-6 text-center">
@@ -67,7 +67,7 @@
                             </svg>
                         </div>
                         <h3 class="text-lg font-semibold text-white mb-1">Réponses Incorrectes</h3>
-                        <p class="text-2xl font-bold text-red-400">{{ attempt.total_questions|add:"-"|add:attempt.score }}</p>
+                        <p class="text-2xl font-bold text-red-400">{{ incorrect_count }}</p>
                     </div>
 
                     <div class="bg-blue-500/10 border border-blue-400/30 rounded-xl p-6 text-center">

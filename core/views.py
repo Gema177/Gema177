@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.db.models import Count, Avg
 from django.http import JsonResponse
+from django.utils import timezone
 from .forms import CourseUploadForm, CustomUserCreationForm
 from .models import Course, Quiz, Question, QuizAttempt
 from .utils import summarize_text_locally, generate_quiz_questions
@@ -130,7 +131,12 @@ def upload_course(request):
 
 def course_detail(request, course_id: str):
     course = Course.objects.get(id=course_id)
-    return render(request, 'course_detail.html', {'course': course})
+    # Récupérer tous les quiz existants pour ce cours
+    existing_quizzes = Quiz.objects.filter(course=course).order_by('-created_at')
+    return render(request, 'course_detail.html', {
+        'course': course,
+        'existing_quizzes': existing_quizzes
+    })
 
 
 def generate_summary(request, course_id: str):
@@ -149,14 +155,20 @@ def generate_quiz(request, course_id: str):
         messages.error(request, 'Pas assez de texte pour générer un quiz. Le texte extrait est trop court.')
         return redirect('course_detail', course_id=course.id)
     
-    # Créer un quiz pour ce cours
+    # Calculer le nombre optimal de questions
+    from .utils import calculate_optimal_question_count
+    optimal_questions = calculate_optimal_question_count(course.extracted_text)
+    
+    # Créer un quiz pour ce cours avec un titre unique
+    import datetime
+    timestamp = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
     quiz = Quiz.objects.create(
         course=course,
-        title=f"Quiz - {course.title}"
+        title=f"Quiz - {course.title} ({timestamp})"
     )
     
-    # Générer les questions
-    questions_data = generate_quiz_questions(course.extracted_text, num_questions=5)
+    # Générer les questions avec le nombre optimal
+    questions_data = generate_quiz_questions(course.extracted_text, num_questions=optimal_questions)
     
     if not questions_data:
         messages.error(request, 'Impossible de générer des questions à partir de ce texte.')
@@ -173,7 +185,7 @@ def generate_quiz(request, course_id: str):
             explanation=q_data['explanation']
         )
     
-    messages.success(request, f'Quiz généré avec {len(questions_data)} questions.')
+    messages.success(request, f'Quiz généré avec {len(questions_data)} questions intelligentes.')
     return redirect('quiz_detail', quiz_id=quiz.id)
 
 
@@ -199,13 +211,25 @@ def take_quiz(request, quiz_id: str):
                 if answer == question.correct_answer:
                     score += 1
         
+        # Calculer le temps écoulé
+        time_elapsed = request.POST.get('time_elapsed', 0)
+        try:
+            time_elapsed = int(time_elapsed)
+            time_taken_seconds = time_elapsed / 1000  # Convertir en secondes
+            time_taken = timezone.timedelta(seconds=time_taken_seconds)
+        except (ValueError, TypeError):
+            time_taken = timezone.timedelta(seconds=0)
+        
         # Créer une tentative
         attempt = QuizAttempt.objects.create(
             quiz=quiz,
             user_name=request.POST.get('user_name', 'Anonyme'),
             answers=answers,
             score=score,
-            total_questions=len(questions)
+            total_questions=len(questions),
+            time_taken=time_taken,
+            completed_at=timezone.now(),
+            is_completed=True
         )
         
         return redirect('quiz_results', attempt_id=attempt.id)
@@ -219,18 +243,35 @@ def quiz_results(request, attempt_id: str):
     
     # Préparer les données pour l'affichage
     question_results = []
+    correct_count = 0
+    incorrect_count = 0
+    
     for question in questions:
         user_answer = attempt.answers.get(str(question.id), '')
         is_correct = user_answer == question.correct_answer
+        
+        if is_correct:
+            correct_count += 1
+        else:
+            incorrect_count += 1
+        
         question_results.append({
             'question': question,
             'user_answer': user_answer,
             'is_correct': is_correct
         })
     
+    # Calculer le pourcentage
+    total_questions = len(questions)
+    percentage = (correct_count / total_questions * 100) if total_questions > 0 else 0
+    
     return render(request, 'quiz_results.html', {
         'attempt': attempt,
-        'question_results': question_results
+        'question_results': question_results,
+        'correct_count': correct_count,
+        'incorrect_count': incorrect_count,
+        'total_questions': total_questions,
+        'percentage': percentage
     })
 
 def profile(request):

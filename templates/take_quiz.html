@@ -45,16 +45,28 @@
             </p>
         </div>
 
-        <!-- Quiz Progress -->
+        <!-- Quiz Progress & Timer -->
         <div class="max-w-4xl mx-auto mb-8">
             <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
                 <div class="flex items-center justify-between mb-4">
-                    <span class="text-white font-medium">Progression</span>
-                    <span class="text-emerald-400 font-bold" id="progress-text">1 / {{ questions|length }}</span>
+                    <div class="flex items-center space-x-6">
+                        <div>
+                            <span class="text-white font-medium">Progression</span>
+                            <span class="text-emerald-400 font-bold ml-2" id="progress-text">1 / {{ questions|length }}</span>
+                        </div>
+                        <div>
+                            <span class="text-white font-medium">Temps écoulé</span>
+                            <span class="text-emerald-400 font-bold ml-2" id="timer-display">00:00</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-gray-300 text-sm">Questions restantes</span>
+                        <span class="text-emerald-400 font-bold ml-2" id="remaining-questions">{{ questions|length }}</span>
+                    </div>
                 </div>
                 <div class="w-full bg-emerald-900/50 rounded-full h-3">
                     <div class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-3 rounded-full transition-all duration-500 shadow-lg" 
-                         id="progress-bar"></div>
+                         id="progress-bar" style="width: 0%;"></div>
                 </div>
             </div>
         </div>
@@ -223,6 +235,32 @@ document.addEventListener('DOMContentLoaded', function() {
     
     let currentQuestion = 0;
     const totalQuestions = questions.length;
+    
+    // Timer functionality
+    let startTime = Date.now();
+    let timerInterval;
+    
+    function startTimer() {
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+    
+    function updateTimer() {
+        const elapsed = Date.now() - startTime;
+        const minutes = Math.floor(elapsed / 60000);
+        const seconds = Math.floor((elapsed % 60000) / 1000);
+        document.getElementById('timer-display').textContent = 
+            `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+    
+    function stopTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+        }
+        return Date.now() - startTime;
+    }
+    
+    // Start timer when page loads
+    startTimer();
 
     function showQuestion(index) {
         questions.forEach((q, i) => {
@@ -242,6 +280,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Update progress text
         document.getElementById('progress-text').textContent = (index + 1) + ' / ' + totalQuestions;
+        
+        // Update remaining questions
+        document.getElementById('remaining-questions').textContent = totalQuestions - (index + 1);
     }
 
     function nextQuestion() {
@@ -265,7 +306,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize
     showQuestion(0);
 
-    // Form validation
+    // Form validation and timer submission
     const form = document.querySelector('form');
     form.addEventListener('submit', function(e) {
         const currentQuestionEl = questions[currentQuestion];
@@ -276,6 +317,14 @@ document.addEventListener('DOMContentLoaded', function() {
             alert('Veuillez sélectionner une réponse avant de continuer.');
             return false;
         }
+        
+        // Stop timer and add time to form
+        const timeElapsed = stopTimer();
+        const timeInput = document.createElement('input');
+        timeInput.type = 'hidden';
+        timeInput.name = 'time_elapsed';
+        timeInput.value = timeElapsed;
+        form.appendChild(timeInput);
     });
 });
 </script>

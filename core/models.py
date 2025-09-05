@@ -217,6 +217,12 @@ class Course(models.Model):
         blank=True,
         verbose_name="Résumé IA"
     )
+    ai_summary = models.JSONField(
+        blank=True, 
+        null=True,
+        verbose_name="Résumé IA structuré",
+        help_text="Résumé généré par ChatGPT avec structure et métadonnées"
+    )
     key_concepts = models.JSONField(
         default=list, 
         blank=True,

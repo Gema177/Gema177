@@ -32,7 +32,7 @@ DEBUG = config('DEBUG', default=True, cast=bool)
 
 ALLOWED_HOSTS = config(
     'ALLOWED_HOSTS', 
-    default='127.0.0.1,localhost', 
+    default='127.0.0.1,localhost,0.0.0.0', 
     cast=lambda v: [s.strip() for s in v.split(',')]
 )
 
@@ -79,7 +79,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'ratelimit.middleware.RatelimitMiddleware',
+    # 'ratelimit.middleware.RatelimitMiddleware',  # Temporairement désactivé
 ]
 
 # =============================================================================
@@ -124,14 +124,8 @@ DATABASES = {
 # Configuration du cache Redis
 CACHES = {
     'default': {
-        'BACKEND': config(
-            'CACHE_BACKEND', 
-            default='django.core.cache.backends.redis.RedisCache'
-        ),
-        'LOCATION': config('REDIS_URL', default='redis://127.0.0.1:6379/1'),
-        'OPTIONS': {
-            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-        }
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'unique-snowflake',
     }
 }
 

@@ -1,0 +1,478 @@
+{% extends 'base_tailwind.html' %}
+{% load static %}
+
+{% block title %}Résumé IA - SmartEtude{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <!-- Particules animées -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-4">
+                <span class="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                    🤖 Résumé IA Intelligent
+                </span>
+            </h1>
+            <p class="text-gray-300 text-lg">Générez un résumé structuré avec l'intelligence artificielle</p>
+        </div>
+
+        <div class="max-w-6xl mx-auto">
+            <!-- Informations du cours -->
+            <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 mb-8">
+                <h3 class="text-white font-semibold mb-4 flex items-center">
+                    <i class="fas fa-book mr-2 text-purple-400"></i>
+                    {{ course.title }}
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="text-gray-300">
+                        <span class="text-white font-medium">Créé le:</span> {{ course.created_at|date:"d/m/Y" }}
+                    </div>
+                    <div class="text-gray-300">
+                        <span class="text-white font-medium">Mots:</span> {{ course.extracted_text|wordcount }}
+                    </div>
+                    <div class="text-gray-300">
+                        <span class="text-white font-medium">Statut:</span> 
+                        <span class="text-green-400">✓ Prêt pour l'IA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Panneau de contrôle -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 sticky top-8">
+                        <h3 class="text-white font-semibold mb-6 flex items-center">
+                            <i class="fas fa-cog mr-2 text-blue-400"></i>
+                            Options de Génération
+                        </h3>
+
+                        <form id="summaryForm" class="space-y-6">
+                            {% csrf_token %}
+                            
+                            <!-- Type de résumé -->
+                            <div>
+                                <label class="block text-white font-medium mb-3">Type de Résumé</label>
+                                <div class="space-y-3">
+                                    <label class="flex items-center bg-white/5 rounded-xl p-4 border border-white/20 hover:bg-white/10 transition-all duration-300 cursor-pointer">
+                                        <input type="radio" name="summary_type" value="simple" checked class="mr-3 text-purple-400 focus:ring-purple-400">
+                                        <div>
+                                            <div class="text-white font-medium">📝 Résumé Simple</div>
+                                            <div class="text-gray-300 text-sm">Résumé basique sans IA</div>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="flex items-center bg-white/5 rounded-xl p-4 border border-white/20 hover:bg-white/10 transition-all duration-300 cursor-pointer">
+                                        <input type="radio" name="summary_type" value="ai" class="mr-3 text-purple-400 focus:ring-purple-400">
+                                        <div>
+                                            <div class="text-white font-medium">🤖 Résumé IA</div>
+                                            <div class="text-gray-300 text-sm">Résumé intelligent avec ChatGPT</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Options IA (masquées par défaut) -->
+                            <div id="aiOptions" class="space-y-4 hidden">
+                                <!-- Langue -->
+                                <div>
+                                    <label class="block text-white font-medium mb-3">Langue du Résumé</label>
+                                    <select name="language" class="w-full bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-white focus:border-purple-400 focus:ring-2 focus:ring-purple-400/50 transition-all duration-300">
+                                        <option value="french" selected>🇫🇷 Français</option>
+                                        <option value="english">🇺🇸 English</option>
+                                        <option value="spanish">🇪🇸 Español</option>
+                                        <option value="german">🇩🇪 Deutsch</option>
+                                        <option value="italian">🇮🇹 Italiano</option>
+                                        <option value="portuguese">🇵🇹 Português</option>
+                                        <option value="arabic">🇸🇦 العربية</option>
+                                        <option value="chinese">🇨🇳 中文</option>
+                                        <option value="japanese">🇯🇵 日本語</option>
+                                        <option value="korean">🇰🇷 한국어</option>
+                                        <option value="russian">🇷🇺 Русский</option>
+                                        <option value="dutch">🇳🇱 Nederlands</option>
+                                    </select>
+                                </div>
+
+                                <!-- Modèle IA -->
+                                <div>
+                                    <label class="block text-white font-medium mb-3">Modèle IA</label>
+                                    <select name="model" class="w-full bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-white focus:border-purple-400 focus:ring-2 focus:ring-purple-400/50 transition-all duration-300">
+                                        <option value="gpt-3.5-turbo" selected>⚡ GPT-3.5 Turbo (Rapide)</option>
+                                        <option value="gpt-4">🧠 GPT-4 (Plus intelligent)</option>
+                                        <option value="gpt-4o">🚀 GPT-4o (Optimisé)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Niveau -->
+                                <div>
+                                    <label class="block text-white font-medium mb-3">Niveau de Difficulté</label>
+                                    <select name="level" class="w-full bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-white focus:border-purple-400 focus:ring-2 focus:ring-purple-400/50 transition-all duration-300">
+                                        <option value="beginner">🌱 Débutant</option>
+                                        <option value="intermediate" selected>🎯 Intermédiaire</option>
+                                        <option value="advanced">🚀 Avancé</option>
+                                    </select>
+                                </div>
+
+                                <!-- Longueur -->
+                                <div>
+                                    <label class="block text-white font-medium mb-3">Longueur du Résumé</label>
+                                    <select name="max_length" class="w-full bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-white focus:border-purple-400 focus:ring-2 focus:ring-purple-400/50 transition-all duration-300">
+                                        <option value="300">📝 Court (300 mots)</option>
+                                        <option value="500" selected>📄 Moyen (500 mots)</option>
+                                        <option value="800">📚 Long (800 mots)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Bouton de génération -->
+                            <button type="submit" class="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                <i class="fas fa-magic mr-2"></i>
+                                <span id="generateText">Générer le Résumé</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Zone de résultat -->
+                <div class="lg:col-span-2">
+                    <div id="resultArea" class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 min-h-96">
+                        <!-- État initial -->
+                        <div id="initialState" class="text-center py-16">
+                            <div class="w-24 h-24 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-robot text-purple-400 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4">Prêt à Générer un Résumé</h3>
+                            <p class="text-gray-300 mb-6">Configurez vos options et cliquez sur "Générer le Résumé" pour commencer.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-400">
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-green-400 mr-2"></i>
+                                    <span>Résumé simple rapide</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-green-400 mr-2"></i>
+                                    <span>Résumé IA intelligent</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-green-400 mr-2"></i>
+                                    <span>12 langues disponibles</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-green-400 mr-2"></i>
+                                    <span>3 modèles GPT</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- État de chargement -->
+                        <div id="loadingState" class="text-center py-16 hidden">
+                            <div class="w-24 h-24 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-spinner fa-spin text-purple-400 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4">Génération en Cours...</h3>
+                            <p class="text-gray-300 mb-6" id="loadingText">Analyse du contenu et génération du résumé...</p>
+                            <div class="w-full bg-white/10 rounded-full h-2 mb-4">
+                                <div id="progressBar" class="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            <p class="text-gray-400 text-sm" id="progressText">0%</p>
+                        </div>
+
+                        <!-- Résultat -->
+                        <div id="resultState" class="hidden">
+                            <!-- Le contenu sera injecté ici par JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('summaryForm');
+    const summaryTypeRadios = document.querySelectorAll('input[name="summary_type"]');
+    const aiOptions = document.getElementById('aiOptions');
+    const generateBtn = form.querySelector('button[type="submit"]');
+    const generateText = document.getElementById('generateText');
+    
+    const initialState = document.getElementById('initialState');
+    const loadingState = document.getElementById('loadingState');
+    const resultState = document.getElementById('resultState');
+    const loadingText = document.getElementById('loadingText');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    
+    // Gestion du type de résumé
+    summaryTypeRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+            if (this.value === 'ai') {
+                aiOptions.classList.remove('hidden');
+                generateText.innerHTML = '<i class="fas fa-robot mr-2"></i>Générer avec l\'IA';
+            } else {
+                aiOptions.classList.add('hidden');
+                generateText.innerHTML = '<i class="fas fa-file-text mr-2"></i>Générer Résumé Simple';
+            }
+        });
+    });
+    
+    // Animation des sélecteurs
+    const selects = document.querySelectorAll('select');
+    selects.forEach(select => {
+        select.addEventListener('change', function() {
+            this.style.transform = 'scale(1.02)';
+            this.style.borderColor = '#8B5CF6';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+                this.style.borderColor = '';
+            }, 200);
+            
+            showNotification('Option mise à jour: ' + this.options[this.selectedIndex].text, 'success');
+        });
+    });
+    
+    // Soumission du formulaire
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        const summaryType = formData.get('summary_type');
+        
+        // Afficher l'état de chargement
+        initialState.classList.add('hidden');
+        loadingState.classList.remove('hidden');
+        resultState.classList.add('hidden');
+        
+        // Désactiver le bouton
+        generateBtn.disabled = true;
+        generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Génération...';
+        
+        // Animation de progression
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 90) progress = 90;
+            
+            progressBar.style.width = progress + '%';
+            progressText.textContent = Math.round(progress) + '%';
+            
+            if (progress < 30) {
+                loadingText.textContent = 'Analyse du contenu...';
+            } else if (progress < 60) {
+                loadingText.textContent = 'Génération du résumé...';
+            } else {
+                loadingText.textContent = 'Finalisation...';
+            }
+        }, 200);
+        
+        // Préparer les données
+        const data = {
+            'summary_type': summaryType,
+            'csrfmiddlewaretoken': formData.get('csrfmiddlewaretoken')
+        };
+        
+        if (summaryType === 'ai') {
+            data.language = formData.get('language');
+            data.model = formData.get('model');
+            data.level = formData.get('level');
+            data.max_length = formData.get('max_length');
+        }
+        
+        // Envoyer la requête
+        fetch(`/ai/course/{{ course.id }}/summary/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            clearInterval(progressInterval);
+            progressBar.style.width = '100%';
+            progressText.textContent = '100%';
+            
+            setTimeout(() => {
+                displayResult(result, summaryType);
+            }, 500);
+        })
+        .catch(error => {
+            clearInterval(progressInterval);
+            console.error('Erreur:', error);
+            showNotification('Erreur lors de la génération du résumé', 'error');
+            resetForm();
+        });
+    });
+    
+    function displayResult(result, summaryType) {
+        loadingState.classList.add('hidden');
+        resultState.classList.remove('hidden');
+        
+        if (result.success) {
+            const summaryData = result.summary_data || result;
+            const language = document.querySelector('select[name="language"]')?.value || 'french';
+            const model = document.querySelector('select[name="model"]')?.value || 'simple';
+            
+            resultState.innerHTML = `
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-white flex items-center">
+                            <i class="fas fa-${summaryType === 'ai' ? 'robot' : 'file-text'} mr-3 text-purple-400"></i>
+                            Résumé ${summaryType === 'ai' ? 'IA' : 'Simple'} Généré
+                        </h3>
+                        <span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-check mr-1"></i>Généré avec succès
+                        </span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
+                            <div class="text-2xl font-bold text-purple-400">${summaryData.word_count || 'N/A'}</div>
+                            <div class="text-gray-300 text-sm">Mots</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
+                            <div class="text-2xl font-bold text-blue-400">${summaryData.reading_time || 'N/A'}</div>
+                            <div class="text-gray-300 text-sm">Min de lecture</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
+                            <div class="text-2xl font-bold text-green-400">${summaryData.difficulty || 'N/A'}</div>
+                            <div class="text-gray-300 text-sm">Niveau</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
+                            <div class="text-2xl font-bold text-yellow-400">${language}</div>
+                            <div class="text-gray-300 text-sm">Langue</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-white font-semibold mb-4 flex items-center">
+                            <i class="fas fa-file-text mr-2 text-purple-400"></i>
+                            Résumé Principal
+                        </h4>
+                        <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+                            <p class="text-gray-300 leading-relaxed whitespace-pre-line">${summaryData.summary || result.summary || 'Résumé généré avec succès'}</p>
+                        </div>
+                    </div>
+                    
+                    ${summaryData.key_points ? `
+                    <div>
+                        <h4 class="text-white font-semibold mb-4 flex items-center">
+                            <i class="fas fa-key mr-2 text-blue-400"></i>
+                            Points Clés
+                        </h4>
+                        <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+                            <ul class="space-y-2">
+                                ${summaryData.key_points.map(point => `
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chevron-right text-purple-400 mr-3 mt-1 text-sm"></i>
+                                        <span class="text-gray-300">${point}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    ${summaryData.important_concepts ? `
+                    <div>
+                        <h4 class="text-white font-semibold mb-4 flex items-center">
+                            <i class="fas fa-lightbulb mr-2 text-yellow-400"></i>
+                            Concepts Importants
+                        </h4>
+                        <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+                            <div class="flex flex-wrap gap-2">
+                                ${summaryData.important_concepts.map(concept => `
+                                    <span class="bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-sm">${concept}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+                
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <button onclick="regenerateSummary()" class="flex-1 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-redo mr-2"></i>
+                        Régénérer
+                    </button>
+                    <a href="{% url 'course_detail' course_id=course.id %}" class="flex-1 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-xl border border-white/20 transition-all duration-300 text-center">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Retour au Cours
+                    </a>
+                </div>
+            `;
+        } else {
+            resultState.innerHTML = `
+                <div class="text-center py-16">
+                    <div class="w-24 h-24 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-exclamation-triangle text-red-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Erreur de Génération</h3>
+                    <p class="text-gray-300 mb-6">${result.error || 'Une erreur est survenue lors de la génération du résumé.'}</p>
+                    <button onclick="regenerateSummary()" class="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-redo mr-2"></i>
+                        Réessayer
+                    </button>
+                </div>
+            `;
+        }
+        
+        resetForm();
+    }
+    
+    function resetForm() {
+        generateBtn.disabled = false;
+        generateBtn.innerHTML = '<i class="fas fa-magic mr-2"></i><span id="generateText">Générer le Résumé</span>';
+    }
+    
+    function regenerateSummary() {
+        initialState.classList.remove('hidden');
+        loadingState.classList.add('hidden');
+        resultState.classList.add('hidden');
+    }
+    
+    // Fonction pour afficher les notifications
+    function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full`;
+        
+        const colors = {
+            'success': 'bg-green-500 text-white',
+            'error': 'bg-red-500 text-white',
+            'info': 'bg-blue-500 text-white',
+            'warning': 'bg-yellow-500 text-black'
+        };
+        
+        notification.className += ` ${colors[type] || colors.info}`;
+        notification.innerHTML = `
+            <div class="flex items-center">
+                <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'} mr-2"></i>
+                <span>${message}</span>
+            </div>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.style.transform = 'translateX(0)';
+        }, 100);
+        
+        setTimeout(() => {
+            notification.style.transform = 'translateX(full)';
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 300);
+        }, 3000);
+    }
+});
+</script>
+{% endblock %}

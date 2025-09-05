@@ -21,6 +21,12 @@ wheels/
 *.egg
 MANIFEST
 
+# Django specific
+db.sqlite3
+db.sqlite3-journal
+logs/
+media/
+
 # Django
 *.log
 local_settings.py
