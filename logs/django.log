@@ -1,0 +1,452 @@
+INFO 2025-09-03 18:40:25,458 autoreload 20938 125499556742336 Watching for file changes with StatReloader
+INFO 2025-09-03 18:45:18,976 autoreload 22106 133215401612480 Watching for file changes with StatReloader
+INFO 2025-09-03 18:48:39,351 autoreload 22825 123406656619712 Watching for file changes with StatReloader
+INFO 2025-09-03 18:50:05,107 autoreload 23558 138005832025280 Watching for file changes with StatReloader
+INFO 2025-09-03 18:52:05,671 autoreload 24031 140618989946048 Watching for file changes with StatReloader
+INFO 2025-09-03 18:52:24,483 autoreload 24031 140618989946048 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-03 18:52:25,919 autoreload 24076 127731201627328 Watching for file changes with StatReloader
+INFO 2025-09-03 18:52:35,990 autoreload 24140 137049711772864 Watching for file changes with StatReloader
+INFO 2025-09-03 18:54:39,413 autoreload 24735 140665030886592 Watching for file changes with StatReloader
+ERROR 2025-09-03 18:54:46,788 log 24735 140664862930496 Internal Server Error: /
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+sqlite3.OperationalError: no such column: core_course.slug
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/core/views.py", line 30, in home
+    return render(request, 'home.html', {
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/defaulttags.py", line 326, in render
+    if match:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 398, in __bool__
+    self._fetch_all()
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+django.db.utils.OperationalError: no such column: core_course.slug
+ERROR 2025-09-03 18:54:46,795 basehttp 24735 140664862930496 "GET / HTTP/1.1" 500 232429
+WARNING 2025-09-03 18:54:47,163 log 24735 140664862930496 Not Found: /favicon.ico
+WARNING 2025-09-03 18:54:47,163 basehttp 24735 140664862930496 "GET /favicon.ico HTTP/1.1" 404 7239
+INFO 2025-09-03 18:55:47,314 autoreload 24735 140665030886592 /home/gemq/virtual/workspace/fiches_revision/urls.py changed, reloading.
+INFO 2025-09-03 18:55:48,651 autoreload 25190 126837791573184 Watching for file changes with StatReloader
+INFO 2025-09-03 18:56:40,899 autoreload 25777 134949111166144 Watching for file changes with StatReloader
+ERROR 2025-09-03 18:56:49,942 log 25777 134948941985344 Internal Server Error: /
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+sqlite3.OperationalError: no such column: core_course.slug
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/core/views.py", line 30, in home
+    return render(request, 'home.html', {
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/defaulttags.py", line 326, in render
+    if match:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 398, in __bool__
+    self._fetch_all()
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+django.db.utils.OperationalError: no such column: core_course.slug
+ERROR 2025-09-03 18:56:49,949 basehttp 25777 134948941985344 "GET / HTTP/1.1" 500 233315
+WARNING 2025-09-03 18:56:50,267 log 25777 134948941985344 Not Found: /favicon.ico
+WARNING 2025-09-03 18:56:50,268 basehttp 25777 134948941985344 "GET /favicon.ico HTTP/1.1" 404 7239
+ERROR 2025-09-03 18:57:11,102 log 25777 134948930446912 Internal Server Error: /
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+sqlite3.OperationalError: no such column: core_course.slug
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/core/views.py", line 30, in home
+    return render(request, 'home.html', {
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/defaulttags.py", line 326, in render
+    if match:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 398, in __bool__
+    self._fetch_all()
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+django.db.utils.OperationalError: no such column: core_course.slug
+ERROR 2025-09-03 18:57:11,103 basehttp 25777 134948930446912 "GET / HTTP/1.1" 500 230733
+INFO 2025-09-03 18:57:11,104 basehttp 25777 134948930446912 - Broken pipe from ('127.0.0.1', 52462)
+INFO 2025-09-03 18:59:35,899 autoreload 26750 127076299949248 Watching for file changes with StatReloader
+ERROR 2025-09-03 18:59:40,003 log 26750 127076131665472 Internal Server Error: /
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+sqlite3.OperationalError: no such column: core_course.slug
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/core/views.py", line 30, in home
+    return render(request, 'home.html', {
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/defaulttags.py", line 326, in render
+    if match:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 398, in __bool__
+    self._fetch_all()
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+django.db.utils.OperationalError: no such column: core_course.slug
+ERROR 2025-09-03 18:59:40,017 basehttp 26750 127076131665472 "GET / HTTP/1.1" 500 233355
+INFO 2025-09-03 19:10:54,704 autoreload 29839 129757442360512 Watching for file changes with StatReloader
+INFO 2025-09-03 19:14:29,707 autoreload 30813 139794193982656 Watching for file changes with StatReloader
+INFO 2025-09-03 19:19:34,275 autoreload 32353 126329986385088 Watching for file changes with StatReloader
+ERROR 2025-09-03 19:19:39,517 log 32353 126329815037504 Internal Server Error: /
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+sqlite3.OperationalError: no such column: core_course.slug
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/gemq/virtual/workspace/core/views.py", line 30, in home
+    return render(request, 'home.html', {
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 1016, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/base.py", line 977, in render_annotated
+    return self.render(context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/template/defaulttags.py", line 326, in render
+    if match:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 398, in __bool__
+    self._fetch_all()
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/gemq/virtual/workspace/.venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+django.db.utils.OperationalError: no such column: core_course.slug
+ERROR 2025-09-03 19:19:39,541 basehttp 32353 126329815037504 "GET / HTTP/1.1" 500 232429
+INFO 2025-09-04 00:04:04,188 autoreload 9191 138982849959104 Watching for file changes with StatReloader
+INFO 2025-09-04 00:05:43,620 autoreload 9191 138982849959104 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 00:05:44,975 autoreload 9435 135364564608192 Watching for file changes with StatReloader
+INFO 2025-09-04 00:05:47,594 autoreload 9435 135364564608192 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 00:05:49,306 autoreload 9455 136870393074880 Watching for file changes with StatReloader
+INFO 2025-09-04 00:20:56,728 autoreload 9455 136870393074880 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 00:20:58,813 autoreload 12450 136494327252160 Watching for file changes with StatReloader
+INFO 2025-09-04 00:22:27,955 autoreload 12450 136494327252160 /home/gemq/virtual/workspace/fiches_revision/urls.py changed, reloading.
+INFO 2025-09-04 00:22:29,625 autoreload 12757 125339309507776 Watching for file changes with StatReloader
+INFO 2025-09-04 00:24:34,308 autoreload 12757 125339309507776 /home/gemq/virtual/workspace/core/models.py changed, reloading.
+INFO 2025-09-04 00:24:35,960 autoreload 13154 134491266938048 Watching for file changes with StatReloader
+INFO 2025-09-04 00:27:22,632 autoreload 13154 134491266938048 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 00:27:25,238 autoreload 13959 135502367954112 Watching for file changes with StatReloader
+INFO 2025-09-04 00:34:05,762 autoreload 13959 135502367954112 /home/gemq/virtual/workspace/manage.py changed, reloading.
+INFO 2025-09-04 00:34:07,134 autoreload 15549 133941319791808 Watching for file changes with StatReloader
+INFO 2025-09-04 00:34:18,569 autoreload 15549 133941319791808 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 00:34:20,134 autoreload 15589 136255304156352 Watching for file changes with StatReloader
+INFO 2025-09-04 00:38:49,727 autoreload 16491 123969568257216 Watching for file changes with StatReloader
+INFO 2025-09-04 00:44:44,126 autoreload 16491 123969568257216 /home/gemq/virtual/workspace/core/migrations/__init__.py changed, reloading.
+INFO 2025-09-04 00:44:45,791 autoreload 18186 132381274440896 Watching for file changes with StatReloader
+INFO 2025-09-04 00:56:04,856 autoreload 22589 140495232967872 Watching for file changes with StatReloader
+INFO 2025-09-04 01:02:44,492 autoreload 24613 129085073056960 Watching for file changes with StatReloader
+INFO 2025-09-04 01:03:30,071 autoreload 24613 129085073056960 /home/gemq/virtual/workspace/core/views.py changed, reloading.
+INFO 2025-09-04 01:03:31,569 autoreload 25019 124128237208768 Watching for file changes with StatReloader
+INFO 2025-09-04 01:03:58,045 autoreload 25019 124128237208768 /home/gemq/virtual/workspace/core/urls.py changed, reloading.
+INFO 2025-09-04 01:03:59,727 autoreload 25216 138385316254912 Watching for file changes with StatReloader
+INFO 2025-09-04 01:04:10,081 autoreload 25216 138385316254912 /home/gemq/virtual/workspace/core/urls.py changed, reloading.
+INFO 2025-09-04 01:04:11,315 autoreload 25327 132237142607040 Watching for file changes with StatReloader
+INFO 2025-09-04 01:04:27,795 autoreload 25439 135482510136512 Watching for file changes with StatReloader
+INFO 2025-09-04 01:31:31,941 autoreload 32045 136524214600896 Watching for file changes with StatReloader
+INFO 2025-09-04 01:32:38,047 autoreload 32045 136524214600896 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 01:32:39,473 autoreload 32414 135855537366208 Watching for file changes with StatReloader
+INFO 2025-09-04 01:33:09,433 autoreload 32414 135855537366208 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 01:33:11,534 autoreload 32539 128593233945792 Watching for file changes with StatReloader
+INFO 2025-09-04 01:33:17,013 autoreload 32539 128593233945792 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 01:33:18,285 autoreload 32720 138962190517440 Watching for file changes with StatReloader
+INFO 2025-09-04 01:38:29,716 autoreload 32720 138962190517440 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 01:38:31,486 autoreload 33928 134330130621632 Watching for file changes with StatReloader
+INFO 2025-09-04 01:38:37,859 autoreload 33928 134330130621632 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 01:38:39,028 autoreload 34003 125099089454272 Watching for file changes with StatReloader
+INFO 2025-09-04 01:38:46,315 autoreload 34003 125099089454272 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 01:38:47,554 autoreload 34036 135621249389760 Watching for file changes with StatReloader
+INFO 2025-09-04 01:38:50,478 autoreload 34036 135621249389760 /home/gemq/virtual/workspace/fiches_revision/settings.py changed, reloading.
+INFO 2025-09-04 01:38:51,806 autoreload 34160 138898945557696 Watching for file changes with StatReloader
+INFO 2025-09-04 01:39:10,045 autoreload 34689 128570020181184 Watching for file changes with StatReloader
+INFO 2025-09-04 09:25:07,263 autoreload 5257 138497297360064 Watching for file changes with StatReloader
